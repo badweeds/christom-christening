@@ -1,0 +1,10 @@
+{
+  "description": "A refined digital christening invitation for family and friends, with event details, map directions, a live countdown, dress code, and optional music.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
