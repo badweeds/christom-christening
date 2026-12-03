@@ -308,7 +308,7 @@ export default function App() {
               <span className="small-caps">After the ceremony</span>
               <h3>8th Cafe & Events</h3>
               <Flourish />
-              <p className="detail-date"><strong>December 19, 2026</strong><span>Following the Christening</span></p>
+              <p className="detail-date"><strong>December 19, 2026</strong><span>1:00 PM</span></p>
               <p className="detail-place">Reception / Event Place</p>
               <a href={RECEPTION_MAP} target="_blank" rel="noreferrer"><Pin />View Reception Location<Arrow /></a>
             </div>
@@ -423,7 +423,7 @@ export default function App() {
             <h2>See You on My<br /><em>Special Day!</em></h2>
             <Flourish />
             <p>Thank you for being part of this beautiful beginning. Your presence, love, and prayers mean so much to our family.</p>
-            <div className="sign-off"><span>With Love,</span><strong>The Rapliza&Abenoja Family</strong></div>
+            <div className="sign-off"><span>With Love,</span><strong>The Rapliza & Abenoja Family</strong></div>
           </div>
         </div>
         <footer>© badweeds    | Christom Zane&apos;s Christening <Sparkle /> December 19, 2026</footer>
