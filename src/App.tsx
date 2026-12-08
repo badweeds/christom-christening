@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 
 const EVENT_DATE = new Date('2026-12-19T09:00:00')
 const CHURCH_MAP = 'https://maps.app.goo.gl/DVFfeLg4G2RBXyf2A'
 const RECEPTION_MAP = 'https://maps.app.goo.gl/2ApQ5V1CczPgD3LK9'
+const BACKGROUND_MUSIC = '/music/bundle-of-joy.mp3'
 
 function getTimeLeft() {
   const distance = Math.max(EVENT_DATE.getTime() - Date.now(), 0)
@@ -154,71 +155,84 @@ export default function App() {
   const [opened, setOpened] = useState(false)
   const [musicOn, setMusicOn] = useState(false)
   const [selectedPhoto, setSelectedPhoto] = useState<{
-  src: string
-  label: string
-} | null>(null)
-  const audioRef = useRef<{ context: AudioContext; interval: number } | null>(null)
+    src: string
+    label: string
+  } | null>(null)
 
+  const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  // COUNTDOWN
   useEffect(() => {
-    const interval = window.setInterval(() => setTimeLeft(getTimeLeft()), 1000)
+    const interval = window.setInterval(
+      () => setTimeLeft(getTimeLeft()),
+      1000
+    )
+
     return () => window.clearInterval(interval)
   }, [])
 
+  // REVEAL ANIMATIONS
   useEffect(() => {
     const observer = new IntersectionObserver(
-      (entries) => entries.forEach((entry) => entry.isIntersecting && entry.target.classList.add('visible')),
-      { threshold: 0.12 },
+      (entries) =>
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible')
+          }
+        }),
+      { threshold: 0.12 }
     )
-    document.querySelectorAll('.reveal').forEach((node) => observer.observe(node))
+
+    document.querySelectorAll('.reveal').forEach((node) => {
+      observer.observe(node)
+    })
+
     return () => observer.disconnect()
   }, [])
 
-  useEffect(() => () => {
-    if (audioRef.current) {
-      window.clearInterval(audioRef.current.interval)
-      void audioRef.current.context.close()
+  // BACKGROUND MP3 MUSIC
+  useEffect(() => {
+    const audio = new Audio(BACKGROUND_MUSIC)
+    audio.loop = true
+    audio.volume = 0.5
+    audioRef.current = audio
+
+    return () => {
+      audio.pause()
+      audio.src = ''
+      audioRef.current = null
     }
   }, [])
 
-  const playAmbientPhrase = (context: AudioContext) => {
-    const start = context.currentTime
-    const output = context.createGain()
-    output.gain.setValueAtTime(0.0001, start)
-    output.gain.exponentialRampToValueAtTime(0.035, start + 1.1)
-    output.gain.exponentialRampToValueAtTime(0.0001, start + 7.5)
-    output.connect(context.destination)
+  // MUSIC PLAY / PAUSE
+  const toggleMusic = async () => {
+    const audio = audioRef.current
 
-    ;[261.63, 329.63, 392, 523.25].forEach((frequency, index) => {
-      const oscillator = context.createOscillator()
-      const gain = context.createGain()
-      oscillator.type = 'sine'
-      oscillator.frequency.value = frequency
-      gain.gain.value = 0.42 / (index + 1)
-      oscillator.connect(gain)
-      gain.connect(output)
-      oscillator.start(start + index * 0.22)
-      oscillator.stop(start + 7.8)
-    })
-  }
+    if (!audio) return
 
-  const toggleMusic = () => {
-    if (audioRef.current) {
-      window.clearInterval(audioRef.current.interval)
-      void audioRef.current.context.close()
-      audioRef.current = null
+    if (musicOn) {
+      audio.pause()
       setMusicOn(false)
-      return
+    } else {
+      try {
+        await audio.play()
+        setMusicOn(true)
+      } catch (error) {
+        console.error('Unable to play music:', error)
+        setMusicOn(false)
+      }
     }
-    const context = new AudioContext()
-    playAmbientPhrase(context)
-    const interval = window.setInterval(() => playAmbientPhrase(context), 9000)
-    audioRef.current = { context, interval }
-    setMusicOn(true)
   }
 
+  // OPEN INVITATION
   const openInvitation = () => {
     setOpened(true)
-    window.setTimeout(() => document.querySelector('#introduction')?.scrollIntoView({ behavior: 'smooth' }), 450)
+
+    window.setTimeout(() => {
+      document
+        .querySelector('#introduction')
+        ?.scrollIntoView({ behavior: 'smooth' })
+    }, 450)
   }
 
   return (
