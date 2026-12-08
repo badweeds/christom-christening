@@ -436,3 +436,240 @@ main { overflow: hidden; }
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+
+
+
+
+/* ========================================
+   REAL BABY PHOTOS
+======================================== */
+
+.photo-placeholder {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  overflow: hidden;
+  padding: 0;
+  border: none;
+  background: var(--cloud);
+}
+
+/* Clickable photo */
+.photo-preview-trigger {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: zoom-in;
+  overflow: hidden;
+}
+
+.photo-placeholder img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 280px;
+  object-fit: cover;
+  object-position: center;
+  cursor: zoom-in;
+  transition: transform 0.35s ease;
+}
+
+.photo-preview-trigger:hover img {
+  transform: scale(1.04);
+}
+
+/* Keep image shapes */
+.photo-oval .photo-placeholder,
+.photo-oval .photo-placeholder img,
+.photo-oval .photo-preview-trigger {
+  border-radius: inherit;
+}
+
+.photo-cloud .photo-placeholder,
+.photo-cloud .photo-placeholder img,
+.photo-cloud .photo-preview-trigger {
+  border-radius: inherit;
+}
+
+/* Gallery image sizing */
+.gallery-grid .photo-placeholder,
+.gallery-grid .photo-placeholder img,
+.gallery-grid .photo-preview-trigger {
+  min-height: 0;
+  height: 100%;
+}
+
+.gallery-grid .photo-frame {
+  overflow: visible;
+}
+
+.gallery-grid .photo-mat {
+  overflow: hidden;
+}
+
+/* Closing portrait */
+.closing-photo .photo-placeholder,
+.closing-photo .photo-placeholder img,
+.closing-photo .photo-preview-trigger {
+  height: 100%;
+  min-height: 0;
+}
+
+/* ========================================
+   PHOTO PREVIEW LIGHTBOX
+======================================== */
+
+.photo-lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(35, 27, 25, 0.88);
+  backdrop-filter: blur(8px);
+  animation: lightboxFade 0.25s ease;
+}
+
+.photo-lightbox-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 650px);
+  max-height: 92vh;
+  padding: 22px;
+  border-radius: 20px;
+  background: #fffaf5;
+  box-shadow: 0 20px 70px rgba(0, 0, 0, 0.3);
+  animation: lightboxZoom 0.3s ease;
+}
+
+/* Preview image */
+.photo-lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 68vh;
+  object-fit: contain;
+  border-radius: 12px;
+}
+
+/* Close button */
+.photo-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: #f0e5dc;
+  color: #765c4e;
+  font-size: 27px;
+  cursor: pointer;
+  transition: background 0.25s ease;
+}
+
+.photo-lightbox-close:hover {
+  background: #e5d3c5;
+}
+
+/* Photo caption */
+.photo-lightbox-caption {
+  margin: 16px 0 12px;
+  color: #765c4e;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* Download button */
+.photo-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 28px;
+  border: none;
+  border-radius: 30px;
+  background: #b99b82;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 0.25s ease, transform 0.25s ease;
+}
+
+.photo-download-button:hover {
+  background: #96765e;
+  transform: translateY(-2px);
+}
+
+/* ========================================
+   LIGHTBOX ANIMATIONS
+======================================== */
+
+@keyframes lightboxFade {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lightboxZoom {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 760px) {
+  .photo-placeholder img {
+    object-position: center;
+  }
+
+  .photo-lightbox {
+    padding: 14px;
+  }
+
+  .photo-lightbox-content {
+    padding: 16px;
+    border-radius: 16px;
+  }
+
+  .photo-lightbox-image {
+    max-height: 65vh;
+  }
+
+  .photo-lightbox-caption {
+    font-size: 14px;
+  }
+
+  .photo-download-button {
+    width: 100%;
+    padding: 13px 20px;
+  }
+}

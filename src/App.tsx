@@ -87,30 +87,40 @@ function Flourish() {
   return <div className="flourish" aria-hidden="true"><span /><Sparkle /><span /></div>
 }
 
+
+
 function PhotoPlaceholder({
   label,
   shape = 'rectangle',
   className = '',
   bow = false,
+  image = '/images/4x6.JPG',
+  onPhotoClick,
 }: {
   label: string
   shape?: 'oval' | 'rectangle' | 'cloud'
   className?: string
   bow?: boolean
+  image?: string
+  onPhotoClick?: (src: string, label: string) => void
 }) {
   return (
     <div className={`photo-frame photo-${shape} ${className}`}>
       <div className="photo-mat">
         <div className="photo-placeholder">
-          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-            <rect x="5" y="7" width="38" height="34" rx="2" stroke="currentColor" />
-            <circle cx="17" cy="18" r="4" stroke="currentColor" />
-            <path d="m9 36 10-10 7 7 5-5 8 8" stroke="currentColor" />
-          </svg>
-          <span>{label}</span>
+          <button
+            type="button"
+            className="photo-preview-trigger"
+            onClick={() => onPhotoClick?.(image, label)}
+            aria-label={`Preview ${label}`}
+          >
+            <img src={image} alt={label} loading="lazy" />
+          </button>
         </div>
       </div>
+
       {bow && <Bow className="frame-bow" />}
+
       <span className="frame-flower flower-one">✦</span>
       <span className="frame-flower flower-two">✦</span>
     </div>
@@ -143,6 +153,10 @@ export default function App() {
   const [timeLeft, setTimeLeft] = useState(getTimeLeft)
   const [opened, setOpened] = useState(false)
   const [musicOn, setMusicOn] = useState(false)
+  const [selectedPhoto, setSelectedPhoto] = useState<{
+  src: string
+  label: string
+} | null>(null)
   const audioRef = useRef<{ context: AudioContext; interval: number } | null>(null)
 
   useEffect(() => {
@@ -208,11 +222,62 @@ export default function App() {
   }
 
   return (
-    <main className={opened ? 'invitation-open' : ''}>
-      <button className={`music-button ${musicOn ? 'playing' : ''}`} onClick={toggleMusic} type="button" aria-label={musicOn ? 'Turn music off' : 'Turn music on'}>
-        <MusicIcon active={musicOn} />
-        <span>{musicOn ? 'Music on' : 'Music off'}</span>
-      </button>
+  <main className={opened ? 'invitation-open' : ''}>
+
+    {/* PHOTO PREVIEW OVERLAY */}
+    {selectedPhoto && (
+      <div
+        className="photo-lightbox"
+        onClick={() => setSelectedPhoto(null)}
+        role="presentation"
+      >
+        <div
+          className="photo-lightbox-content"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedPhoto.label}
+          onClick={(e) => e.stopPropagation()}
+        >
+          <button
+            className="photo-lightbox-close"
+            type="button"
+            onClick={() => setSelectedPhoto(null)}
+            aria-label="Close preview"
+          >
+            ×
+          </button>
+
+          <img
+            src={selectedPhoto.src}
+            alt={selectedPhoto.label}
+            className="photo-lightbox-image"
+          />
+
+          <p className="photo-lightbox-caption">
+            {selectedPhoto.label}
+          </p>
+
+          <a
+            href={selectedPhoto.src}
+            download={selectedPhoto.src.split('/').pop()}
+            className="photo-download-button"
+          >
+            ↓ Download Photo
+          </a>
+        </div>
+      </div>
+    )}
+
+    {/* MUSIC BUTTON */}
+    <button
+      className={`music-button ${musicOn ? 'playing' : ''}`}
+      onClick={toggleMusic}
+      type="button"
+      aria-label={musicOn ? 'Turn music off' : 'Turn music on'}
+    >
+      <MusicIcon active={musicOn} />
+      <span>{musicOn ? 'Music on' : 'Music off'}</span>
+    </button>
 
       <section className="chapter opening-chapter" id="opening">
         <div className="gingham" />
@@ -253,7 +318,12 @@ export default function App() {
             <p>God&apos;s precious gift to our family</p>
           </div>
           <div className="intro-photo reveal">
-            <PhotoPlaceholder label="Insert Baby's Photo Here" shape="oval" bow />
+            <PhotoPlaceholder
+  label="Christom Zane"
+  shape="oval"
+  bow
+  image="/images/4x6.JPG"
+/>
             <Pearls className="photo-pearls" />
           </div>
         </div>
@@ -382,13 +452,46 @@ export default function App() {
       <section className="chapter gallery-chapter">
         <ChapterHeading eyebrow="Precious little moments">Our Baby&apos;s Gallery</ChapterHeading>
         <p className="gallery-intro reveal">A place for the memories we hold closest to our hearts.</p>
-        <div className="gallery-grid invitation-width">
-          <PhotoPlaceholder label="Insert Baby Photo 1" shape="oval" className="gallery-featured reveal" bow />
-          <PhotoPlaceholder label="Insert Baby Photo 2" shape="rectangle" className="gallery-small gallery-second reveal" />
-          <PhotoPlaceholder label="Insert Baby Photo 3" shape="cloud" className="gallery-small gallery-third reveal" />
-          <PhotoPlaceholder label="Insert Baby Photo 4" shape="rectangle" className="gallery-fourth reveal" bow />
-        </div>
-      </section>
+        
+
+
+<div className="gallery-grid invitation-width">
+  <PhotoPlaceholder
+    label="Baby Photo 1"
+    shape="oval"
+    className="gallery-featured reveal"
+    bow
+    image="/images/baby-1.JPG"
+    onPhotoClick={(src, label) => setSelectedPhoto({ src, label })}
+  />
+
+  <PhotoPlaceholder
+    label="Baby Photo 2"
+    shape="rectangle"
+    className="gallery-small gallery-second reveal"
+    image="/images/baby-2.JPG"
+    onPhotoClick={(src, label) => setSelectedPhoto({ src, label })}
+  />
+
+  <PhotoPlaceholder
+    label="Baby Photo 3"
+    shape="cloud"
+    className="gallery-small gallery-third reveal"
+    image="/images/baby-3.JPG"
+    onPhotoClick={(src, label) => setSelectedPhoto({ src, label })}
+  />
+
+  <PhotoPlaceholder
+    label="Baby Photo 4"
+    shape="rectangle"
+    className="gallery-fourth reveal"
+    bow
+    image="/images/baby-4.JPG"
+    onPhotoClick={(src, label) => setSelectedPhoto({ src, label })}
+  />
+</div>
+</section>
+
 
       <section className="chapter countdown-chapter">
         <div className="gingham gingham-fade" />
@@ -416,7 +519,12 @@ export default function App() {
         <Sparkle className="floating-sparkle closing-sparkle-one" />
         <Sparkle className="floating-sparkle closing-sparkle-two" />
         <div className="closing-layout invitation-width">
-          <PhotoPlaceholder label="Insert Baby's Photo Here" shape="oval" className="closing-photo reveal" />
+          <PhotoPlaceholder
+  label="Christom Zane"
+  shape="oval"
+  className="closing-photo reveal"
+  image="/images/4x6.JPG"
+/>
           <div className="closing-copy reveal">
             <Cross className="tiny-cross" />
             <p className="handwritten">See you soon!</p>
