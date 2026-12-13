@@ -190,26 +190,53 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
-  // AUTOMATIC BACKGROUND MUSIC ON WEBSITE LOAD
+  // BACKGROUND MUSIC INITIALIZATION
 useEffect(() => {
   const audio = new Audio(BACKGROUND_MUSIC)
   audio.loop = true
   audio.volume = 0.5
   audioRef.current = audio
 
-  audio.play()
-    .then(() => {
-      setMusicOn(true)
-    })
-    .catch((error) => {
-      console.log('Browser blocked autoplay:', error)
-      setMusicOn(false)
-    })
-
   return () => {
     audio.pause()
     audio.src = ''
     audioRef.current = null
+  }
+}, [])
+
+// START MUSIC ON FIRST USER INTERACTION
+useEffect(() => {
+  let musicStarted = false
+
+  const startMusic = async () => {
+    const audio = audioRef.current
+
+    if (!audio || musicStarted) return
+
+    try {
+      await audio.play()
+      musicStarted = true
+      setMusicOn(true)
+
+      window.removeEventListener('click', startMusic)
+      window.removeEventListener('scroll', startMusic)
+      window.removeEventListener('touchstart', startMusic)
+      window.removeEventListener('keydown', startMusic)
+    } catch (error) {
+      console.log('Waiting for user interaction:', error)
+    }
+  }
+
+  window.addEventListener('click', startMusic)
+  window.addEventListener('scroll', startMusic, { passive: true })
+  window.addEventListener('touchstart', startMusic, { passive: true })
+  window.addEventListener('keydown', startMusic)
+
+  return () => {
+    window.removeEventListener('click', startMusic)
+    window.removeEventListener('scroll', startMusic)
+    window.removeEventListener('touchstart', startMusic)
+    window.removeEventListener('keydown', startMusic)
   }
 }, [])
 
