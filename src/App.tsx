@@ -477,15 +477,16 @@ useEffect(() => {
             <Sparkle className="gift-sparkle" />
           </div>
           <div className="gift-note reveal">
-            <Bow className="note-bow" />
-            <p className="handwritten">Gift guide</p>
-            <h3>Your presence is the sweetest present</h3>
-            <p className="editable-note">Add your preferred gift note or registry details here.</p>
-            <div className="editable-field">
-              <span>Editable content area</span>
-              <small>Replace this text with your gift suggestions</small>
-            </div>
-          </div>
+  <Bow className="note-bow" />
+
+  <p className="handwritten">Gift guide</p>
+
+  <p className="editable-note">
+    Gifts are never expected, but if you wish to give something,
+    ANYTHING you choose with love will surely be appreciated.
+    Your presence is what matters most!
+  </p>
+</div>
         </div>
       </section>
 
