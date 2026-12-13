@@ -190,19 +190,28 @@ export default function App() {
     return () => observer.disconnect()
   }, [])
 
-  // BACKGROUND MP3 MUSIC
-  useEffect(() => {
-    const audio = new Audio(BACKGROUND_MUSIC)
-    audio.loop = true
-    audio.volume = 0.5
-    audioRef.current = audio
+  // AUTOMATIC BACKGROUND MUSIC ON WEBSITE LOAD
+useEffect(() => {
+  const audio = new Audio(BACKGROUND_MUSIC)
+  audio.loop = true
+  audio.volume = 0.5
+  audioRef.current = audio
 
-    return () => {
-      audio.pause()
-      audio.src = ''
-      audioRef.current = null
-    }
-  }, [])
+  audio.play()
+    .then(() => {
+      setMusicOn(true)
+    })
+    .catch((error) => {
+      console.log('Browser blocked autoplay:', error)
+      setMusicOn(false)
+    })
+
+  return () => {
+    audio.pause()
+    audio.src = ''
+    audioRef.current = null
+  }
+}, [])
 
   // MUSIC PLAY / PAUSE
   const toggleMusic = async () => {
