@@ -491,17 +491,48 @@ useEffect(() => {
       </section>
 
       <section className="chapter reminders-chapter">
-        <div className="gingham gingham-soft" />
-        <Bow className="chapter-bow reminders-bow" />
-        <div className="reminder-card invitation-width reveal">
-          <ChapterHeading eyebrow="Before we celebrate">A Few Little Reminders</ChapterHeading>
-          <div className="reminder-list">
-            <div><span className="reminder-icon">⌚</span><p><b>Arrive with time to spare</b>Kindly arrive on time.</p></div>
-            <div><span className="reminder-icon">♢</span><p><b>Our celebration palette</b>Please follow the requested dress code.</p></div>
-            <div><span className="reminder-icon">✦</span><p><b>Bring your warmest smile</b>Most importantly, come and celebrate this special day with us!</p></div>
-          </div>
-        </div>
-      </section>
+  <div className="gingham gingham-soft" />
+  <Bow className="chapter-bow reminders-bow" />
+
+  <div className="reminder-card invitation-width reveal">
+    <ChapterHeading eyebrow="Before we celebrate">
+      A Few Little Reminders
+    </ChapterHeading>
+
+    <div className="reminder-list">
+
+      <div>
+        <span className="reminder-icon">🤍</span>
+        <p>
+          <b>Please sanitize your hands</b>
+          Kindly sanitize your hands before holding the baby.
+        </p>
+      </div>
+
+      <div>
+        <span className="reminder-icon">😷</span>
+        <p>
+          <b>Wear a face mask if unwell</b>
+          Kindly wear a face mask if you are feeling unwell.
+        </p>
+      </div>
+
+      <div>
+        <span className="reminder-icon">✦</span>
+        <p>
+          <b>Bring your warmest smile</b>
+          Most importantly, come and celebrate this special day with us!
+        </p>
+      </div>
+
+    </div>
+
+    <p className="handwritten">
+      Thank you for your understanding and for helping us protect our little blessing. 💙
+    </p>
+
+  </div>
+</section>
 
       <section className="chapter gallery-chapter">
         <ChapterHeading eyebrow="Precious little moments">Our Baby&apos;s Gallery</ChapterHeading>
