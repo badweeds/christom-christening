@@ -560,6 +560,16 @@ main { overflow: hidden; }
   object-fit: contain;
   border-radius: 12px;
 }
+.reminder-note {
+  max-width: 420px;
+  margin: 25px auto 0;
+  padding: 15px 20px;
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.7;
+  color: #927562;
+  opacity: 0.85;
+}
 
 /* Close button */
 .photo-lightbox-close {

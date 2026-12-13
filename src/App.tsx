@@ -496,13 +496,13 @@ useEffect(() => {
 
   <div className="reminder-card invitation-width reveal">
     <ChapterHeading eyebrow="Before we celebrate">
-      A Few Little Reminders
+      A Little Love, A Little Care
     </ChapterHeading>
 
     <div className="reminder-list">
 
       <div>
-        <span className="reminder-icon">🤍</span>
+        <span className="reminder-icon">👏</span>
         <p>
           <b>Please sanitize your hands</b>
           Kindly sanitize your hands before holding the baby.
@@ -518,7 +518,7 @@ useEffect(() => {
       </div>
 
       <div>
-        <span className="reminder-icon">✦</span>
+        <span className="reminder-icon">😄</span>
         <p>
           <b>Bring your warmest smile</b>
           Most importantly, come and celebrate this special day with us!
@@ -527,9 +527,9 @@ useEffect(() => {
 
     </div>
 
-    <p className="handwritten">
-      Thank you for your understanding and for helping us protect our little blessing. 💙
-    </p>
+    <p className="handwritten reminder-note">
+  Thank you for your understanding and for helping us protect our little blessing. 💙
+</p>
 
   </div>
 </section>
