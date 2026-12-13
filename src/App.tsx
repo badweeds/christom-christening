@@ -365,7 +365,10 @@ useEffect(() => {
             <h2>Our Little<br />Blessing</h2>
             <Flourish />
             <h3>Christom Zane<br /><small>A. Rapliza</small></h3>
-            <p>God&apos;s precious gift to our family</p>
+            <p className="bible-verse">
+  “For this child I prayed, and the Lord has granted me my petition that I made to him.”
+  <span>— 1 Samuel 1:27</span>
+</p>
           </div>
           <div className="intro-photo reveal">
             <PhotoPlaceholder
